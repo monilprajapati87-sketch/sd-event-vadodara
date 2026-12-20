@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SD EVENT | Bespoke Event & Balloon Decor — Vadodara</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0b0e;
+      --card: #14141a;
+      --card-border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f6e08b;
+      --text: #f8f7f4;
+      --muted: #a8a6b0;
+      --whatsapp: #25D366;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 100px;
+      line-height: 1.5;
+    }
+    .preview-banner {
+      background: linear-gradient(90deg, #b8860b, #f6e08b, #b8860b);
+      color: #0b0b0e;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      padding: 6px 10px;
+      text-transform: uppercase;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    header {
+      text-align: center;
+      padding: 28px 18px 22px;
+      background: radial-gradient(circle at top, rgba(212,175,55,0.18), transparent 70%);
+      border-bottom: 1px solid var(--card-border);
+    }
+    .logo-wrap {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.35);
+    }
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 26px;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+    .tagline {
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 440px;
+      margin: 0 auto 14px;
+    }
+    .badge-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--card-border);
+      color: var(--gold-light);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 16px 16px 8px;
+      scrollbar-width: none;
+    }
+    .filters::-webkit-scrollbar { display: none; }
+    .filter-btn {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #0b0b0e;
+      border-color: transparent;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+      padding: 12px 16px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      background: #1d1d26;
+      cursor: pointer;
+    }
+    .card-body {
+      padding: 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .cat-tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .card-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+    .price-tag {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+    .select-btn {
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .select-btn.selected {
+      background: var(--gold);
+      color: #0b0b0e;
+    }
+    .booking-box {
+      max-width: 680px;
+      margin: 24px auto 0;
+      padding: 0 16px;
+    }
+    .booking-card {
+      background: var(--card);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .booking-card h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 19px;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+    .booking-card p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 520px) { .form-grid { grid-template-columns: 1fr; } }
+    input, select, textarea {
+      width: 100%;
+      background: #0b0b0e;
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      padding: 11px 12px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-family: inherit;
+    }
+    .wa-submit {
+      width: 100%;
+      background: var(--whatsapp);
+      color: #052e16;
+      border: none;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .floating-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      max-width: 640px;
+      margin: 0 auto;
+      background: #181820;
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.75);
+      z-index: 90;
+    }
+    .floating-bar span { font-size: 13px; font-weight: 700; color: var(--gold-light); }
+    .floating-bar a {
+      background: var(--gold);
+      color: #0b0b0e;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.92);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .lightbox img { max-width: 100%; max-height: 88vh; border-radius: 12px; border: 1px solid var(--gold); }
+  </style>
+</head>
+<body>
+
+  <div class="preview-banner">✨ LIVE PREVIEW — CUSTOM BUILT FOR SD EVENT (GOTRI ROAD, VADODARA) ✨</div>
+
+  <header>
+    <div class="logo-wrap">
+      <img src="https://i.ibb.co/7x505wJL/IMG-20261220-WA0004.jpg" alt="SD EVENT Logo" />
+    </div>
+    <h1>SD EVENT</h1>
+    <p class="tagline">Bespoke Balloon Decoration, Royal Baby Shower, Birthday Themes &amp; Grand Stage Setups in Vadodara</p>
+    <div class="badge-row">
+      <span class="badge">⭐ 5.0 Rated on Google</span>
+      <span class="badge">📍 Gotri Road, Vadodara</span>
+      <span class="badge">⚡ 1-Tap WhatsApp Quote</span>
+    </div>
+  </header>
+
+  <div class="filters">
+    <button class="filter-btn active" onclick="filterThemes('all', this)">All Themes (9)</button>
+    <button class="filter-btn" onclick="filterThemes('baby', this)">Baby Shower &amp; Welcome</button>
+    <button class="filter-btn" onclick="filterThemes('birthday', this)">Birthday &amp; Kids</button>
+    <button class="filter-btn" onclick="filterThemes('stage', this)">Royal Stage &amp; Traditional</button>
+  </div>
+
+  <div class="grid" id="themeGrid"></div>
+
+  <div class="booking-box" id="quoteSection">
+    <div class="booking-card">
+      <h2>Get Instant WhatsApp Quote</h2>
+      <p>Select your favorite themes above, pick your Event Date &amp; Venue, and send a direct inquiry to <strong>SD EVENT</strong>.</p>
+      <div class="form-grid">
+        <input type="text" id="clientName" placeholder="Your Name *" />
+        <input type="date" id="eventDate" />
+      </div>
+      <div class="form-grid">
+        <input type="text" id="eventArea" placeholder="Venue / Area (e.g. Gotri, Alkapuri)" />
+        <select id="eventType">
+          <option value="Baby Shower / Seemantham">Baby Shower / Seemantham</option>
+          <option value="Birthday Party Decor">Birthday Party Decor</option>
+          <option value="Welcome Baby / Naming">Welcome Baby / Naming</option>
+          <option value="Wedding / Haldi / Stage">Wedding / Haldi / Stage</option>
+        </select>
+      </div>
+      <textarea id="customNote" rows="2" placeholder="Any custom color theme or budget preference..."></textarea>
+      <button class="wa-submit" onclick="sendWhatsAppQuote()">📲 Send Selected Themes on WhatsApp</button>
+    </div>
+  </div>
+
+  <div class="floating-bar">
+    <span id="selectedCount">0 Themes Selected</span>
+    <a href="#quoteSection">Book Event Date →</a>
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="this.style.display='none'">
+    <img id="lightboxImg" src="" alt="Full Preview" />
+  </div>
+
+  <script>
+    const themes = [
+      { id: 1, cat: 'baby', title: 'Royal Krishna & Radha Baby Shower Stage', desc: 'Grand floral arch, plush sofa seating, traditional Radha-Krishna backdrop & red carpet finish.', price: 'Custom Package', img: 'https://i.ibb.co/sv8DTndM/IMG-20261220-WA0005.jpg' },
+      { id: 2, cat: 'baby', title: 'Pastel Blue & Pink Baby Shower Delight', desc: 'Custom baby blocks, dual-tone pastel balloon cascade & themed floral stage setup.', price: 'Custom Package', img: 'https://i.ibb.co/cKHBMVmn/IMG-20261220-WA0015.jpg' },
+      { id: 3, cat: 'birthday', title: 'Pastel Daisy & Lavender Birthday Arch', desc: 'Organic pastel balloon garland with daisy flowers, cake pedestal & custom vinyl name board.', price: 'Custom Package', img: 'https://i.ibb.co/LhbbVdQ0/IMG-20261220-WA0014.jpg' },
+      { id: 4, cat: 'stage', title: 'Traditional Maa & Floral Sofa Stage', desc: 'Lush green & white floral frame, royal sofa & sacred calligraphy backdrop for family ceremonies.', price: 'Custom Package', img: 'https://i.ibb.co/1tjMN7tD/IMG-20261220-WA0013.jpg' },
+      { id: 5, cat: 'baby', title: 'Grand Seemantham & Traditional Decor', desc: 'Elegant stage styling with marigold & rose accents tailored for home or banquet halls.', price: 'Custom Package', img: 'https://i.ibb.co/HLhns9RF/IMG-20261220-WA0012.jpg' },
+      { id: 6, cat: 'birthday', title: 'Signature Theme Birthday Setup', desc: 'Complete photo-booth backdrop, balloon pillars & cake table styling for memorable celebrations.', price: 'Custom Package', img: 'https://i.ibb.co/WNt4XTBp/IMG-20261220-WA0006.jpg' },
+      { id: 7, cat: 'stage', title: 'Luxury Lounge & Celebration Stage', desc: 'Premium sofa seating paired with warm fairy lights and designer floral arrangements.', price: 'Custom Package', img: 'https://i.ibb.co/xtj0CjCr/IMG-20261220-WA0011.jpg' },
+      { id: 8, cat: 'birthday', title: 'Kids Milestone & Balloon Extravaganza', desc: 'Vibrant themed props, custom name cutout & grand balloon arch decoration.', price: 'Custom Package', img: 'https://i.ibb.co/wFyLYR8n/IMG-20261220-WA0010.jpg' },
+      { id: 9, cat: 'baby', title: 'Divine Blessings Celebration Backdrop', desc: 'Custom illustrated backdrop with coordinated balloon clusters and plush seating.', price: 'Custom Package', img: 'https://i.ibb.co/G3fMtTft/IMG-20261220-WA0009.jpg' }
+    ];
+
+    let selected = new Set();
+
+    function renderThemes(filter = 'all') {
+      const grid = document.getElementById('themeGrid');
+      const filtered = filter === 'all' ? themes : themes.filter(t => t.cat === filter);
+      grid.innerHTML = filtered.map(t => `
+        <div class="card">
+          <img class="card-img" src="${t.img}" alt="${t.title}" onclick="openLightbox('${t.img}')" />
+          <div class="card-body">
+            <div>
+              <div class="cat-tag">${t.cat === 'baby' ? 'Baby Shower' : t.cat === 'birthday' ? 'Birthday Theme' : 'Royal Stage'}</div>
+              <div class="card-title">${t.title}</div>
+              <div class="card-desc">${t.desc}</div>
+            </div>
+            <div class="card-footer">
+              <span class="price-tag">${t.price}</span>
+              <button class="select-btn ${selected.has(t.title) ? 'selected' : ''}" onclick="toggleSelect('${t.title.replace(/'/g, "\\'")}')">
+                ${selected.has(t.title) ? '✓ Selected' : '+ Select Theme'}
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterThemes(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderThemes(cat);
+    }
+
+    function toggleSelect(title) {
+      if (selected.has(title)) { selected.delete(title); } else { selected.add(title); }
+      document.getElementById('selectedCount').innerText = `${selected.size} Theme${selected.size === 1 ? '' : 's'} Selected`;
+      const activeCat = document.querySelector('.filter-btn.active').getAttribute('onclick').match(/'(.*?)'/)[1];
+      renderThemes(activeCat);
+    }
+
+    function openLightbox(src) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightbox').style.display = 'flex';
+    }
+
+    function sendWhatsAppQuote() {
+      const name = document.getElementById('clientName').value.trim() || 'Client';
+      const date = document.getElementById('eventDate').value || 'Not decided yet';
+      const area = document.getElementById('eventArea').value.trim() || 'Vadodara';
+      const type = document.getElementById('eventType').value;
+      const note = document.getElementById('customNote').value.trim();
+      const chosen = selected.size > 0 ? Array.from(selected).map((s, i) => `${i+1}. ${s}`).join('\n') : 'General Inquiry (Please share packages)';
+      const msg = `Hello *SD EVENT*! 🙏\nI checked your digital portfolio and want a quote:\n\n👤 *Name:* ${name}\n🎉 *Occasion:* ${type}\n📅 *Event Date:* ${date}\n📍 *Venue/Area:* ${area}\n\n✨ *Selected Themes:*\n${chosen}\n${note ? `\n📝 *Note:* ${note}` : ''}`;
+      window.open(`https://wa.me/919662577401?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    renderThemes();
+  </script>
+</body>
+</html>
